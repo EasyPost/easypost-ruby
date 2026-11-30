@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Next Release
+## v7.8.2 (2026-11-30)
 
 - Fixes `get_next_page` (claims, events, insurances, pickups, refunds, scan forms, shipments and trackers) dropping the `start_datetime` and `end_datetime` filters of the original `all` call
 - Fixes `claim.get_next_page` dropping the `type` and `status` filters, and `tracker.get_next_page` dropping the `tracking_codes` filter, of the original `all` call
