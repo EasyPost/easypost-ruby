@@ -8,6 +8,9 @@ on:
 jobs:
   release:
     runs-on: ubuntu-24.04
+    permissions:
+      id-token: write # Required for RubyGems trusted publishing
+      contents: write # AButler/upload-release-assets attaches dist/* to the release
     steps:
       - uses: actions/checkout@v6
       - uses: extractions/setup-just@v3
@@ -18,15 +21,10 @@ jobs:
           bundler-cache: true
       - name: Build Package
         run: just install build
+      - name: Configure RubyGems credentials
+        uses: rubygems/configure-rubygems-credentials@v2.2.0
       - name: Publish to RubyGems
-        run: |
-          mkdir -p $HOME/.gem
-          touch $HOME/.gem/credentials
-          chmod 0600 $HOME/.gem/credentials
-          printf -- "---\n:rubygems_api_key: ${RUBYGEMS_API_KEY}\n" > $HOME/.gem/credentials
-          gem push dist/*.gem
-        env:
-          RUBYGEMS_API_KEY: '${{secrets.RUBYGEMS_API_KEY}}'
+        run: gem push dist/*.gem
       - name: Upload assets to release
         uses: AButler/upload-release-assets@v4.0.0
         with:
