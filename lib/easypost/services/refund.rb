@@ -20,7 +20,7 @@ class EasyPost::Services::Refund < EasyPost::Services::Service
 
   # Retrieve all Refund objects
   def all(params = {})
-    filters = { key: 'refunds' }
+    filters = { key: 'refunds' }.merge(params.slice(:start_datetime, :end_datetime))
 
     get_all_helper('refunds', MODEL_CLASS, params, filters)
   end
@@ -31,6 +31,7 @@ class EasyPost::Services::Refund < EasyPost::Services::Service
 
     params = { before_id: collection.refunds.last.id }
     params[:page_size] = page_size unless page_size.nil?
+    params.merge!(collection[EasyPost::InternalUtilities::Constants::FILTERS_KEY]).delete(:key)
 
     all(params)
   end
