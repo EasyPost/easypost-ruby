@@ -33,7 +33,9 @@ class EasyPost::Services::Report < EasyPost::Services::Service
     filters = {
       key: 'reports',
       type: type,
-    }
+      start_datetime: params[:start_datetime],
+      end_datetime: params[:end_datetime],
+    }.compact
     url = "reports/#{type}"
     response = get_all_helper(url, MODEL_CLASS, params, filters)
     response.define_singleton_method(:type) { type }
