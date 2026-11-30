@@ -219,7 +219,7 @@
     <span class="ruby-value">key:</span> <span class="ruby-string">&#39;shipments&#39;</span>,
     <span class="ruby-value">purchased:</span> <span class="ruby-identifier">params</span>[<span class="ruby-value">:purchased</span>],
     <span class="ruby-value">include_children:</span> <span class="ruby-identifier">params</span>[<span class="ruby-value">:include_children</span>],
-  }
+  }.<span class="ruby-identifier">merge</span>(<span class="ruby-identifier">params</span>.<span class="ruby-identifier">slice</span>(<span class="ruby-value">:start_datetime</span>, <span class="ruby-value">:end_datetime</span>))
 
   <span class="ruby-identifier">get_all_helper</span>(<span class="ruby-string">&#39;shipments&#39;</span>, <span class="ruby-constant">MODEL_CLASS</span>, <span class="ruby-identifier">params</span>, <span class="ruby-identifier">filters</span>)
 <span class="ruby-keyword">end</span></pre>

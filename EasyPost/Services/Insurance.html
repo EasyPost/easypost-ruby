@@ -193,7 +193,7 @@
           <div class="method-source-code" id="all-source">
             <pre><span class="ruby-comment"># File lib/easypost/services/insurance.rb, line 22</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">all</span>(<span class="ruby-identifier">params</span> = {})
-  <span class="ruby-identifier">filters</span> = { <span class="ruby-value">key:</span> <span class="ruby-string">&#39;insurances&#39;</span> }
+  <span class="ruby-identifier">filters</span> = { <span class="ruby-value">key:</span> <span class="ruby-string">&#39;insurances&#39;</span> }.<span class="ruby-identifier">merge</span>(<span class="ruby-identifier">params</span>.<span class="ruby-identifier">slice</span>(<span class="ruby-value">:start_datetime</span>, <span class="ruby-value">:end_datetime</span>))
 
   <span class="ruby-identifier">get_all_helper</span>(<span class="ruby-string">&#39;insurances&#39;</span>, <span class="ruby-constant">MODEL_CLASS</span>, <span class="ruby-identifier">params</span>, <span class="ruby-identifier">filters</span>)
 <span class="ruby-keyword">end</span></pre>
@@ -290,6 +290,7 @@
 
   <span class="ruby-identifier">params</span> = { <span class="ruby-value">before_id:</span> <span class="ruby-identifier">collection</span>.<span class="ruby-identifier">insurances</span>.<span class="ruby-identifier">last</span>.<span class="ruby-identifier">id</span> }
   <span class="ruby-identifier">params</span>[<span class="ruby-value">:page_size</span>] = <span class="ruby-identifier">page_size</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">page_size</span>.<span class="ruby-identifier">nil?</span>
+  <span class="ruby-identifier">params</span>.<span class="ruby-identifier">merge!</span>(<span class="ruby-identifier">collection</span>[<span class="ruby-constant">EasyPost</span><span class="ruby-operator">::</span><span class="ruby-constant">InternalUtilities</span><span class="ruby-operator">::</span><span class="ruby-constant">Constants</span><span class="ruby-operator">::</span><span class="ruby-constant">FILTERS_KEY</span>]).<span class="ruby-identifier">delete</span>(<span class="ruby-value">:key</span>)
 
   <span class="ruby-identifier">all</span>(<span class="ruby-identifier">params</span>)
 <span class="ruby-keyword">end</span></pre>
@@ -333,7 +334,7 @@
         <div class="method-description">
 
           <div class="method-source-code" id="refund-source">
-            <pre><span class="ruby-comment"># File lib/easypost/services/insurance.rb, line 39</span>
+            <pre><span class="ruby-comment"># File lib/easypost/services/insurance.rb, line 40</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">refund</span>(<span class="ruby-identifier">id</span>)
   <span class="ruby-identifier">response</span> = <span class="ruby-ivar">@client</span>.<span class="ruby-identifier">make_request</span>(<span class="ruby-value">:post</span>, <span class="ruby-node">&quot;insurances/#{id}/refund&quot;</span>)
 
