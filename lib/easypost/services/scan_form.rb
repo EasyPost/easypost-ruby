@@ -19,7 +19,7 @@ class EasyPost::Services::ScanForm < EasyPost::Services::Service
 
   # Retrieve a list of ScanForms
   def all(params = {})
-    filters = { key: 'scan_forms' }
+    filters = { key: 'scan_forms' }.merge(params.slice(:start_datetime, :end_datetime))
 
     get_all_helper('scan_forms', MODEL_CLASS, params, filters)
   end
@@ -30,6 +30,7 @@ class EasyPost::Services::ScanForm < EasyPost::Services::Service
 
     params = { before_id: collection.scan_forms.last.id }
     params[:page_size] = page_size unless page_size.nil?
+    params.merge!(collection[EasyPost::InternalUtilities::Constants::FILTERS_KEY]).delete(:key)
 
     all(params)
   end

@@ -26,7 +26,7 @@ class EasyPost::Services::Shipment < EasyPost::Services::Service
       key: 'shipments',
       purchased: params[:purchased],
       include_children: params[:include_children],
-    }
+    }.merge(params.slice(:start_datetime, :end_datetime))
 
     get_all_helper('shipments', MODEL_CLASS, params, filters)
   end

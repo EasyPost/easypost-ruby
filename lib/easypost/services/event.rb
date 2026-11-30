@@ -14,7 +14,7 @@ class EasyPost::Services::Event < EasyPost::Services::Service
 
   # Retrieve all Event objects
   def all(params = {})
-    filters = { key: 'events' }
+    filters = { key: 'events' }.merge(params.slice(:start_datetime, :end_datetime))
 
     get_all_helper('events', MODEL_CLASS, params, filters)
   end
@@ -39,6 +39,7 @@ class EasyPost::Services::Event < EasyPost::Services::Service
 
     params = { before_id: collection.events.last.id }
     params[:page_size] = page_size unless page_size.nil?
+    params.merge!(collection[EasyPost::InternalUtilities::Constants::FILTERS_KEY]).delete(:key)
 
     all(params)
   end
