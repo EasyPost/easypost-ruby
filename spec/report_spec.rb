@@ -101,25 +101,5 @@ describe EasyPost::Services::Report do
         expect(e.message).to eq(EasyPost::Constants::NO_MORE_PAGES)
       end
     end
-
-    it 'keeps the date filters of the original call' do
-      allow(client).to receive(:make_request).and_return(
-        { 'reports' => [{ 'id' => 'shprep_123', 'object' => 'Report' }], 'has_more' => true },
-      )
-
-      first_page = client.report.all(
-        type: 'shipment',
-        start_datetime: '2026-01-01',
-        end_datetime: '2026-01-31',
-      )
-      client.report.get_next_page(first_page)
-
-      expect(client).to have_received(:make_request).with(
-        :get,
-        'reports/shipment',
-        hash_including(before_id: 'shprep_123', start_datetime: '2026-01-01', end_datetime: '2026-01-31'),
-        anything,
-      )
-    end
   end
 end

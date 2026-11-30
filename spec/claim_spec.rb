@@ -71,6 +71,22 @@ describe EasyPost::Services::Claim do
         expect(e.message).to eq(EasyPost::Constants::NO_MORE_PAGES)
       end
     end
+
+    it 'keeps the type and status filters of the original call' do
+      allow(client).to receive(:make_request).and_return(
+        { 'claims' => [{ 'id' => 'clm_123', 'object' => 'Claim' }], 'has_more' => true },
+      )
+
+      first_page = client.claim.all(type: 'damage', status: 'submitted')
+      client.claim.get_next_page(first_page)
+
+      expect(client).to have_received(:make_request).with(
+        :get,
+        'claims',
+        hash_including(before_id: 'clm_123', type: 'damage', status: 'submitted'),
+        anything,
+      )
+    end
   end
 
   describe '.cancel' do

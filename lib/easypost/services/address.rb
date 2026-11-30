@@ -57,7 +57,7 @@ class EasyPost::Services::Address < EasyPost::Services::Service
 
   # Retrieve all Addresses.
   def all(params = {})
-    filters = { key: 'addresses' }.merge(params.slice(:start_datetime, :end_datetime))
+    filters = { key: 'addresses' }
 
     get_all_helper('addresses', MODEL_CLASS, params, filters)
   end
@@ -68,7 +68,6 @@ class EasyPost::Services::Address < EasyPost::Services::Service
 
     params = { before_id: collection.addresses.last.id }
     params[:page_size] = page_size unless page_size.nil?
-    params.merge!(collection[EasyPost::InternalUtilities::Constants::FILTERS_KEY]).delete(:key)
 
     all(params)
   end

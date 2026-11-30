@@ -49,7 +49,7 @@ class EasyPost::Services::User < EasyPost::Services::Service
 
   # Retrieve all child Users.
   def all_children(params = {})
-    filters = { key: 'children' }.merge(params.slice(:start_datetime, :end_datetime))
+    filters = { key: 'children' }
 
     get_all_helper('users/children', EasyPost::Models::User, params, filters)
   end
@@ -60,7 +60,6 @@ class EasyPost::Services::User < EasyPost::Services::Service
 
     params = { after_id: collection.children.last.id }
     params[:page_size] = page_size unless page_size.nil?
-    params.merge!(collection[EasyPost::InternalUtilities::Constants::FILTERS_KEY]).delete(:key)
 
     all_children(params)
   end

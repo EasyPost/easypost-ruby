@@ -25,7 +25,7 @@ class EasyPost::Services::ReferralCustomer < EasyPost::Services::Service
 
   # Retrieve a list of referral customers. This function requires the Partner User's API key.
   def all(params = {})
-    filters = { key: 'referral_customers' }.merge(params.slice(:start_datetime, :end_datetime))
+    filters = { key: 'referral_customers' }
 
     get_all_helper('referral_customers', MODEL_CLASS, params, filters)
   end
@@ -36,7 +36,6 @@ class EasyPost::Services::ReferralCustomer < EasyPost::Services::Service
 
     params = { before_id: collection.referral_customers.last.id }
     params[:page_size] = page_size unless page_size.nil?
-    params.merge!(collection[EasyPost::InternalUtilities::Constants::FILTERS_KEY]).delete(:key)
 
     all(params)
   end

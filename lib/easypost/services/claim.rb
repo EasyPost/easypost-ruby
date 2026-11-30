@@ -19,7 +19,7 @@ class EasyPost::Services::Claim < EasyPost::Services::Service
 
   # Retrieve all Claim objects
   def all(params = {})
-    filters = { key: 'claims' }.merge(params.slice(:start_datetime, :end_datetime))
+    filters = { key: 'claims' }.merge(params.slice(:type, :status, :start_datetime, :end_datetime))
 
     get_all_helper('claims', MODEL_CLASS, params, filters)
   end

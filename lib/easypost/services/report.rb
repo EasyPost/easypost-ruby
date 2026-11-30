@@ -33,7 +33,7 @@ class EasyPost::Services::Report < EasyPost::Services::Service
     filters = {
       key: 'reports',
       type: type,
-    }.merge(params.slice(:start_datetime, :end_datetime))
+    }
     url = "reports/#{type}"
     response = get_all_helper(url, MODEL_CLASS, params, filters)
     response.define_singleton_method(:type) { type }

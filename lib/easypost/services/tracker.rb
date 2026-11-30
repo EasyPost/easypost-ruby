@@ -24,7 +24,7 @@ class EasyPost::Services::Tracker < EasyPost::Services::Service
       key: 'trackers',
       tracking_code: params[:tracking_code],
       carrier: params[:carrier],
-    }.merge(params.slice(:start_datetime, :end_datetime))
+    }.merge(params.slice(:tracking_codes, :start_datetime, :end_datetime))
 
     get_all_helper('trackers', MODEL_CLASS, params, filters)
   end
