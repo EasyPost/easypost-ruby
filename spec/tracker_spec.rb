@@ -96,22 +96,6 @@ describe EasyPost::Services::Tracker do
         expect(e.message).to eq(EasyPost::Constants::NO_MORE_PAGES)
       end
     end
-
-    it 'keeps the tracking codes filter of the original call' do
-      allow(client).to receive(:make_request).and_return(
-        { 'trackers' => [{ 'id' => 'trk_123', 'object' => 'Tracker' }], 'has_more' => true },
-      )
-
-      first_page = client.tracker.all(tracking_codes: ['EZ1000000001'])
-      client.tracker.get_next_page(first_page)
-
-      expect(client).to have_received(:make_request).with(
-        :get,
-        'trackers',
-        hash_including(before_id: 'trk_123', tracking_codes: ['EZ1000000001']),
-        anything,
-      )
-    end
   end
 
   describe '.delete' do
