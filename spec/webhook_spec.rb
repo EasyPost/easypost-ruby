@@ -109,6 +109,23 @@ describe EasyPost::Services::Webhook do
       )
     end
 
+    # TODO: Remove this test along with the Ruby 2.7 `secure_compare` fallback once we only support Ruby 3.0+.
+    it 'validate a webhook with a same-length invalid signature using the Ruby 2.7 fallback' do
+      allow(OpenSSL).to receive(:respond_to?).and_call_original
+      allow(OpenSSL).to receive(:respond_to?).with(:secure_compare).and_return(false)
+      signature = Fixture.webhook_hmac_signature
+      headers = {
+        'X-Hmac-Signature' => signature[0...-1] + (signature[-1] == '0' ? '1' : '0'),
+      }
+
+      expect {
+        EasyPost::Util.validate_webhook(Fixture.event_bytes, headers, Fixture.webhook_secret)
+      }.to raise_error(
+        EasyPost::Errors::SignatureVerificationError,
+        EasyPost::Constants::WEBHOOK_SIGNATURE_MISMATCH,
+      )
+    end
+
     it 'validate a webhook with missing secret' do
       webhook_secret = '123'
       headers = {
