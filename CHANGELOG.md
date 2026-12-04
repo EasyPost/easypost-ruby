@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Next Release
+## v7.8.3 (2026-12-04)
 
 - Fixes `validate_webhook` comparing HMAC signatures with a non-constant-time `==`, which could leak timing information
 
