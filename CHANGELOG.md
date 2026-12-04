@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Next Release
+
+- Fixes `validate_webhook` comparing HMAC signatures with a non-constant-time `==`, which could leak timing information
+
 ## v7.8.2 (2026-11-30)
 
 - Fixes `get_next_page` (claims, events, insurances, pickups, refunds, scan forms, shipments and trackers) dropping the `start_datetime` and `end_datetime` filters of the original `all` call

@@ -167,10 +167,22 @@ module EasyPost::Util
 
     expected_signature = OpenSSL::HMAC.hexdigest('sha256', encoded_webhook_secret, event_body)
     digest = "hmac-sha256-hex=#{expected_signature}"
-    unless digest == easypost_hmac_signature
+    unless secure_compare(digest, easypost_hmac_signature)
       raise EasyPost::Errors::SignatureVerificationError.new(EasyPost::Constants::WEBHOOK_SIGNATURE_MISMATCH)
     end
 
     JSON.parse(event_body)
   end
+
+  # Compare two strings in constant time so signature checks don't leak timing information.
+  def self.secure_compare(expected, actual)
+    return OpenSSL.secure_compare(expected, actual) if OpenSSL.respond_to?(:secure_compare)
+
+    # TODO: This fallback is for Ruby 2.7 backwards compatibility (its bundled openssl lacks `secure_compare`),
+    # remove it once we only support Ruby 3.0+.
+    return false unless expected.bytesize == actual.bytesize
+
+    expected.bytes.zip(actual.bytes).reduce(0) { |acc, (x, y)| acc | (x ^ y) }.zero?
+  end
+  private_class_method :secure_compare
 end
