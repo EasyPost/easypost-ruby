@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v7.8.4 (2026-12-11)
+
+- Fixes `customs_item.create` silently dropping `eccn`, `printed_commodity_identifier`, `manufacturer_product_id`, `standardized_product_id`, `export_license` and `regulatory_info` by wrapping its params in `customs_item`, matching the other client libraries
+  - Breaking if you already wrap your params in `customs_item` by hand: pass the fields flat instead
+
 ## v7.8.3 (2026-12-04)
 
 - Fixes `validate_webhook` comparing HMAC signatures with a non-constant-time `==`, which could leak timing information

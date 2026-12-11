@@ -5,7 +5,8 @@ class EasyPost::Services::CustomsItem < EasyPost::Services::Service
 
   # Create a CustomsItem object
   def create(params)
-    response = @client.make_request(:post, 'customs_items', params)
+    wrapped_params = { customs_item: params }
+    response = @client.make_request(:post, 'customs_items', wrapped_params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
