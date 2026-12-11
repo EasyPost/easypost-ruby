@@ -5,7 +5,7 @@ http_interactions:
     uri: https://api.easypost.com/v2/customs_items
     body:
       encoding: UTF-8
-      string: '{"description":"Sweet shirts","quantity":2,"weight":11,"value":23.25,"hs_tariff_number":"654321","origin_country":"US"}'
+      string: '{"customs_item":{"description":"Sweet shirts","quantity":2,"weight":11,"value":23.25,"hs_tariff_number":"654321","origin_country":"US"}}'
     headers:
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
@@ -34,8 +34,12 @@ http_interactions:
       - none
       Referrer-Policy:
       - strict-origin-when-cross-origin
+      Easypost-Api-Version:
+      - '2015-01-01'
+      Vary:
+      - EasyPost-Api-Version
       X-Ep-Request-Uuid:
-      - d044fa7666a7da81e799dca00059a481
+      - 73f893c56b1c2317e2b8ee2b026d920f
       Cache-Control:
       - private, no-cache, no-store
       Pragma:
@@ -43,29 +47,27 @@ http_interactions:
       Expires:
       - '0'
       Location:
-      - "/api/v2/customs_items/cstitem_3aa8268b913249469100ec210e0da23f"
+      - "/api/v2/customs_items/cstitem_c1c412f8880147adaa7e74d38e6ad38b"
       Content-Type:
       - application/json; charset=utf-8
       X-Runtime:
-      - '0.033868'
+      - '0.043240'
       Transfer-Encoding:
       - chunked
       X-Node:
-      - bigweb32nuq
+      - web113azw
       X-Version-Label:
-      - easypost-202407291746-57ea285141-master
+      - easypost-202612102146-aa5fdf12e1-main
       X-Backend:
       - easypost
-      X-Canary:
-      - direct
       X-Proxied:
-      - extlb1nuq fa152d4755
-      - intlb3nuq c0f5e722d1
+      - extlb2azw ff4cfe6eb5
+      - intlb3azw ad181791da
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
     body:
       encoding: UTF-8
-      string: '{"id":"cstitem_3aa8268b913249469100ec210e0da23f","object":"CustomsItem","created_at":"2024-07-29T18:08:01Z","updated_at":"2024-07-29T18:08:01Z","description":"Sweet
-        shirts","hs_tariff_number":"654321","origin_country":"US","quantity":2,"value":"23.25","weight":11.0,"code":null,"mode":"test","manufacturer":null,"currency":null,"eccn":null,"printed_commodity_identifier":null}'
-  recorded_at: Mon, 29 Jul 2024 18:08:01 GMT
-recorded_with: VCR 6.1.0
+      string: '{"id":"cstitem_c1c412f8880147adaa7e74d38e6ad38b","object":"CustomsItem","created_at":"2026-12-11T16:21:43Z","updated_at":"2026-12-11T16:21:43Z","description":"Sweet
+        shirts","hs_tariff_number":"654321","origin_country":"US","quantity":2,"value":"23.25","weight":11.0,"code":null,"mode":"test","manufacturer":null,"currency":null,"eccn":null,"printed_commodity_identifier":null,"manufacturer_product_id":null,"standardized_product_id":null,"export_license":null,"regulatory_info":null}'
+  recorded_at: Fri, 11 Dec 2026 16:21:43 GMT
+recorded_with: VCR 6.4.1
