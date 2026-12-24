@@ -13,7 +13,7 @@ class EasyPost::Services::EndShipper < EasyPost::Services::Service
 
   # Retrieve an EndShipper object.
   def retrieve(id)
-    response = @client.make_request(:get, "end_shippers/#{id}")
+    response = @client.make_request(:get, "end_shippers/#{path_segment(id)}")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
@@ -28,7 +28,7 @@ class EasyPost::Services::EndShipper < EasyPost::Services::Service
   # Updates an EndShipper object. This requires all parameters to be set.
   def update(id, params)
     wrapped_params = { address: params }
-    response = @client.make_request(:put, "end_shippers/#{id}", wrapped_params)
+    response = @client.make_request(:put, "end_shippers/#{path_segment(id)}", wrapped_params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end

@@ -13,7 +13,7 @@ class EasyPost::Services::Insurance < EasyPost::Services::Service
 
   # Retrieve an Insurance object
   def retrieve(id)
-    response = @client.make_request(:get, "insurances/#{id}")
+    response = @client.make_request(:get, "insurances/#{path_segment(id)}")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
@@ -38,7 +38,7 @@ class EasyPost::Services::Insurance < EasyPost::Services::Service
 
   # Refund an Insurance object
   def refund(id)
-    response = @client.make_request(:post, "insurances/#{id}/refund")
+    response = @client.make_request(:post, "insurances/#{path_segment(id)}/refund")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end

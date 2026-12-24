@@ -19,42 +19,42 @@ class EasyPost::Services::Batch < EasyPost::Services::Service
 
   # Retrieve a Batch
   def retrieve(id)
-    response = @client.make_request(:get, "batches/#{id}")
+    response = @client.make_request(:get, "batches/#{path_segment(id)}")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
 
   # Buy a Batch.
   def buy(id, params = {})
-    response = @client.make_request(:post, "batches/#{id}/buy", params)
+    response = @client.make_request(:post, "batches/#{path_segment(id)}/buy", params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
 
   # Convert the label format of a Batch.
   def label(id, params = {})
-    response = @client.make_request(:post, "batches/#{id}/label", params)
+    response = @client.make_request(:post, "batches/#{path_segment(id)}/label", params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
 
   # Remove Shipments from a Batch.
   def remove_shipments(id, params = {})
-    response = @client.make_request(:post, "batches/#{id}/remove_shipments", params)
+    response = @client.make_request(:post, "batches/#{path_segment(id)}/remove_shipments", params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
 
   # Add Shipments to a Batch.
   def add_shipments(id, params = {})
-    response = @client.make_request(:post, "batches/#{id}/add_shipments", params)
+    response = @client.make_request(:post, "batches/#{path_segment(id)}/add_shipments", params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
 
   # Create a ScanForm for a Batch.
   def create_scan_form(id, params = {})
-    response = @client.make_request(:post, "batches/#{id}/scan_form", params)
+    response = @client.make_request(:post, "batches/#{path_segment(id)}/scan_form", params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end

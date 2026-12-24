@@ -15,7 +15,7 @@ class EasyPost::Services::Shipment < EasyPost::Services::Service
 
   # Retrieve a Shipment.
   def retrieve(id)
-    response = @client.make_request(:get, "shipments/#{id}")
+    response = @client.make_request(:get, "shipments/#{path_segment(id)}")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
@@ -44,14 +44,14 @@ class EasyPost::Services::Shipment < EasyPost::Services::Service
 
   # Regenerate the rates of a Shipment.
   def regenerate_rates(id)
-    response = @client.make_request(:post, "shipments/#{id}/rerate")
+    response = @client.make_request(:post, "shipments/#{path_segment(id)}/rerate")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
 
   # Get the SmartRates of a Shipment.
   def get_smart_rates(id)
-    response = @client.make_request(:get, "shipments/#{id}/smartrate")
+    response = @client.make_request(:get, "shipments/#{path_segment(id)}/smartrate")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS).result || []
   end
@@ -63,7 +63,7 @@ class EasyPost::Services::Shipment < EasyPost::Services::Service
     end
 
     params[:end_shipper_id] = end_shipper_id if end_shipper_id
-    response = @client.make_request(:post, "shipments/#{id}/buy", params)
+    response = @client.make_request(:post, "shipments/#{path_segment(id)}/buy", params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
@@ -71,14 +71,14 @@ class EasyPost::Services::Shipment < EasyPost::Services::Service
   # Insure a Shipment.
   def insure(id, params = {})
     params = { amount: params } if params.is_a?(Integer) || params.is_a?(Float)
-    response = @client.make_request(:post, "shipments/#{id}/insure", params)
+    response = @client.make_request(:post, "shipments/#{path_segment(id)}/insure", params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
 
   # Refund a Shipment.
   def refund(id, params = {})
-    response = @client.make_request(:post, "shipments/#{id}/refund", params)
+    response = @client.make_request(:post, "shipments/#{path_segment(id)}/refund", params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
@@ -86,7 +86,7 @@ class EasyPost::Services::Shipment < EasyPost::Services::Service
   # Convert the label format of a Shipment.
   def label(id, params = {})
     params = { file_format: params } if params.is_a?(String)
-    response = @client.make_request(:get, "shipments/#{id}/label", params)
+    response = @client.make_request(:get, "shipments/#{path_segment(id)}/label", params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
@@ -105,14 +105,14 @@ class EasyPost::Services::Shipment < EasyPost::Services::Service
     wrapped_params = {
       form: merged_params,
     }
-    response = @client.make_request(:post, "shipments/#{id}/forms", wrapped_params)
+    response = @client.make_request(:post, "shipments/#{path_segment(id)}/forms", wrapped_params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
 
   # Retrieves the estimated delivery date of each Rate via SmartRate.
   def retrieve_estimated_delivery_date(id, planned_ship_date)
-    url = "shipments/#{id}/smartrate/delivery_date"
+    url = "shipments/#{path_segment(id)}/smartrate/delivery_date"
     wrapped_params = { planned_ship_date: planned_ship_date }
     response = @client.make_request(:get, url, wrapped_params)
 
@@ -121,7 +121,7 @@ class EasyPost::Services::Shipment < EasyPost::Services::Service
 
   # Retrieve a recommended ship date for an existing Shipment via the Precision Shipping API, based on a specific desired delivery date.
   def recommend_ship_date(id, desired_delivery_date)
-    url = "shipments/#{id}/smartrate/precision_shipping"
+    url = "shipments/#{path_segment(id)}/smartrate/precision_shipping"
     wrapped_params = { desired_delivery_date: desired_delivery_date }
     response = @client.make_request(:get, url, wrapped_params)
 
@@ -139,7 +139,7 @@ class EasyPost::Services::Shipment < EasyPost::Services::Service
 
   # Buy a Shipment with Luma.
   def buy_luma(id, params = {})
-    url = "shipments/#{id}/luma"
+    url = "shipments/#{path_segment(id)}/luma"
     response = @client.make_request(:post, url, params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)

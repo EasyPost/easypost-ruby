@@ -38,7 +38,7 @@ class EasyPost::Services::ApiKey < EasyPost::Services::Service
 
   # Delete an API key for a child or referral customer user
   def delete(id)
-    @client.make_request(:delete, "api_keys/#{id}")
+    @client.make_request(:delete, "api_keys/#{path_segment(id)}")
 
     # Return true if succeeds, an error will be thrown if it fails
     true
@@ -46,14 +46,14 @@ class EasyPost::Services::ApiKey < EasyPost::Services::Service
 
   # Enable an API key for a child or referral customer user
   def enable(id)
-    response = @client.make_request(:post, "api_keys/#{id}/enable")
+    response = @client.make_request(:post, "api_keys/#{path_segment(id)}/enable")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
 
   # Disable an API key for a child or referral customer user
   def disable(id)
-    response = @client.make_request(:post, "api_keys/#{id}/disable")
+    response = @client.make_request(:post, "api_keys/#{path_segment(id)}/disable")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end

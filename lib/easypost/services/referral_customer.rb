@@ -17,7 +17,7 @@ class EasyPost::Services::ReferralCustomer < EasyPost::Services::Service
         email: email,
       },
     }
-    @client.make_request(:put, "referral_customers/#{user_id}", wrapped_params)
+    @client.make_request(:put, "referral_customers/#{path_segment(user_id)}", wrapped_params)
 
     # return true if API succeeds, else an error is throw if it fails.
     true

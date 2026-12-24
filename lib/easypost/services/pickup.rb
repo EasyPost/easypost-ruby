@@ -13,7 +13,7 @@ class EasyPost::Services::Pickup < EasyPost::Services::Service
 
   # Retrieve a Pickup object
   def retrieve(id)
-    response = @client.make_request(:get, "pickups/#{id}")
+    response = @client.make_request(:get, "pickups/#{path_segment(id)}")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
@@ -31,14 +31,14 @@ class EasyPost::Services::Pickup < EasyPost::Services::Service
       params = { carrier: params[:carrier], service: params[:service] }
     end
 
-    response = @client.make_request(:post, "pickups/#{id}/buy", params)
+    response = @client.make_request(:post, "pickups/#{path_segment(id)}/buy", params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
 
   # Cancel a Pickup
   def cancel(id, params = {})
-    response = @client.make_request(:post, "pickups/#{id}/cancel", params)
+    response = @client.make_request(:post, "pickups/#{path_segment(id)}/cancel", params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end

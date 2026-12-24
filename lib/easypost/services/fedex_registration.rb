@@ -6,7 +6,7 @@ class EasyPost::Services::FedexRegistration < EasyPost::Services::Service
   # Register the billing address for a FedEx account.
   def register_address(fedex_account_number, params = {})
     wrapped_params = wrap_address_validation(params)
-    endpoint = "fedex_registrations/#{fedex_account_number}/address"
+    endpoint = "fedex_registrations/#{path_segment(fedex_account_number)}/address"
 
     response = @client.make_request(:post, endpoint, wrapped_params)
 
@@ -19,7 +19,7 @@ class EasyPost::Services::FedexRegistration < EasyPost::Services::Service
     wrapped_params[:pin_method] = {
       option: pin_method_option,
     }
-    endpoint = "fedex_registrations/#{fedex_account_number}/pin"
+    endpoint = "fedex_registrations/#{path_segment(fedex_account_number)}/pin"
 
     response = @client.make_request(:post, endpoint, wrapped_params)
 
@@ -29,7 +29,7 @@ class EasyPost::Services::FedexRegistration < EasyPost::Services::Service
   # Validate the PIN entered by the user for FedEx account verification.
   def validate_pin(fedex_account_number, params = {})
     wrapped_params = wrap_pin_validation(params)
-    endpoint = "fedex_registrations/#{fedex_account_number}/pin/validate"
+    endpoint = "fedex_registrations/#{path_segment(fedex_account_number)}/pin/validate"
 
     response = @client.make_request(:post, endpoint, wrapped_params)
 
@@ -39,7 +39,7 @@ class EasyPost::Services::FedexRegistration < EasyPost::Services::Service
   # Submit invoice information to complete FedEx account registration.
   def submit_invoice(fedex_account_number, params = {})
     wrapped_params = wrap_invoice_validation(params)
-    endpoint = "fedex_registrations/#{fedex_account_number}/invoice"
+    endpoint = "fedex_registrations/#{path_segment(fedex_account_number)}/invoice"
 
     response = @client.make_request(:post, endpoint, wrapped_params)
 

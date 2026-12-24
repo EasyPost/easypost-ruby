@@ -12,7 +12,7 @@ class EasyPost::Services::Claim < EasyPost::Services::Service
 
   # Retrieve an Claim object
   def retrieve(id)
-    response = @client.make_request(:get, "claims/#{id}", nil)
+    response = @client.make_request(:get, "claims/#{path_segment(id)}", nil)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
@@ -37,7 +37,7 @@ class EasyPost::Services::Claim < EasyPost::Services::Service
 
   # Cancel a filed claim
   def cancel(id)
-    response = @client.make_request(:post, "claims/#{id}/cancel", nil)
+    response = @client.make_request(:post, "claims/#{path_segment(id)}/cancel", nil)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end

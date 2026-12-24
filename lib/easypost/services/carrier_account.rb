@@ -36,7 +36,7 @@ class EasyPost::Services::CarrierAccount < EasyPost::Services::Service
 
   # Retrieve a carrier account
   def retrieve(id)
-    response = @client.make_request(:get, "carrier_accounts/#{id}")
+    response = @client.make_request(:get, "carrier_accounts/#{path_segment(id)}")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
@@ -50,14 +50,14 @@ class EasyPost::Services::CarrierAccount < EasyPost::Services::Service
   def update(id, params = {})
     carrier_account = retrieve(id)
     wrapped_params = { select_top_layer_key(carrier_account[:type]).to_sym => params }
-    response = @client.make_request(:put, "carrier_accounts/#{id}", wrapped_params)
+    response = @client.make_request(:put, "carrier_accounts/#{path_segment(id)}", wrapped_params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
 
   # Delete a carrier account
   def delete(id)
-    @client.make_request(:delete, "carrier_accounts/#{id}")
+    @client.make_request(:delete, "carrier_accounts/#{path_segment(id)}")
 
     # Return true if succeeds, an error will be thrown if it fails
     true

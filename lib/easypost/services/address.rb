@@ -43,14 +43,14 @@ class EasyPost::Services::Address < EasyPost::Services::Service
 
   # Verify an Address.
   def verify(id)
-    response = @client.make_request(:get, "addresses/#{id}/verify")
+    response = @client.make_request(:get, "addresses/#{path_segment(id)}/verify")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS).address
   end
 
   # Retrieve an Address.
   def retrieve(id)
-    response = @client.make_request(:get, "addresses/#{id}")
+    response = @client.make_request(:get, "addresses/#{path_segment(id)}")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end

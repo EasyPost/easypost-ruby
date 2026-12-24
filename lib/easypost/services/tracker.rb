@@ -13,7 +13,7 @@ class EasyPost::Services::Tracker < EasyPost::Services::Service
 
   # Retrieve a Tracker
   def retrieve(id)
-    response = @client.make_request(:get, "trackers/#{id}")
+    response = @client.make_request(:get, "trackers/#{path_segment(id)}")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
@@ -49,7 +49,7 @@ class EasyPost::Services::Tracker < EasyPost::Services::Service
 
   # Delete a Tracker.
   def delete(id)
-    @client.make_request(:delete, "trackers/#{id}")
+    @client.make_request(:delete, "trackers/#{path_segment(id)}")
 
     # Return true if succeeds, an error will be thrown if it fails
     true

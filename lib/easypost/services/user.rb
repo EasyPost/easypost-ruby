@@ -12,7 +12,7 @@ class EasyPost::Services::User < EasyPost::Services::Service
 
   # Retrieve a user
   def retrieve(id)
-    response = @client.make_request(:get, "users/#{id}")
+    response = @client.make_request(:get, "users/#{path_segment(id)}")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
@@ -26,14 +26,14 @@ class EasyPost::Services::User < EasyPost::Services::Service
 
   # Update a User
   def update(id, params = {})
-    response = @client.make_request(:put, "users/#{id}", params)
+    response = @client.make_request(:put, "users/#{path_segment(id)}", params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
 
   # Delete a User
   def delete(id)
-    @client.make_request(:delete, "users/#{id}")
+    @client.make_request(:delete, "users/#{path_segment(id)}")
 
     # Return true if succeeds, an error will be thrown if it fails
     true
@@ -42,7 +42,7 @@ class EasyPost::Services::User < EasyPost::Services::Service
   # Update the Brand of a User.
   def update_brand(id, params = {})
     wrapped_params = { brand: params }
-    response = @client.make_request(:patch, "users/#{id}/brand", wrapped_params)
+    response = @client.make_request(:patch, "users/#{path_segment(id)}/brand", wrapped_params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, EasyPost::Models::Brand)
   end
