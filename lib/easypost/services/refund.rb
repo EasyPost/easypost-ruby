@@ -13,7 +13,7 @@ class EasyPost::Services::Refund < EasyPost::Services::Service
 
   # Retrieve a Refund object
   def retrieve(id)
-    response = @client.make_request(:get, "refunds/#{id}")
+    response = @client.make_request(:get, "refunds/#{path_segment(id)}")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end

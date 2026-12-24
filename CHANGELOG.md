@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Next Release
+
+- Encodes ids and other path parameters as single URL path segments and raises an `InvalidParameterError` for `nil`, empty, `.` and `..` values, so an id containing `/` or `..` can no longer redirect a request to a different API resource
+
 ## v7.8.4 (2026-12-11)
 
 - Fixes `customs_item.create` silently dropping `eccn`, `printed_commodity_identifier`, `manufacturer_product_id`, `standardized_product_id`, `export_license` and `regulatory_info` by wrapping its params in `customs_item`, matching the other client libraries

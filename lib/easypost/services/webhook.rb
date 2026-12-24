@@ -13,7 +13,7 @@ class EasyPost::Services::Webhook < EasyPost::Services::Service
 
   # Retrieve a Webhook
   def retrieve(id)
-    response = @client.make_request(:get, "webhooks/#{id}")
+    response = @client.make_request(:get, "webhooks/#{path_segment(id)}")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
@@ -27,14 +27,14 @@ class EasyPost::Services::Webhook < EasyPost::Services::Service
 
   # Update a Webhook.
   def update(id, params = {})
-    response = @client.make_request(:patch, "webhooks/#{id}", params)
+    response = @client.make_request(:patch, "webhooks/#{path_segment(id)}", params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
 
   # Delete a Webhook.
   def delete(id)
-    @client.make_request(:delete, "webhooks/#{id}")
+    @client.make_request(:delete, "webhooks/#{path_segment(id)}")
 
     # Return true if succeeds, an error will be thrown if it fails
     true

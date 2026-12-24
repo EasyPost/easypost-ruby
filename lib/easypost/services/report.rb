@@ -10,7 +10,7 @@ class EasyPost::Services::Report < EasyPost::Services::Service
     end
 
     type = params.delete(:type)
-    url = "reports/#{type}"
+    url = "reports/#{path_segment(type)}"
     response = @client.make_request(:post, url, params)
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
@@ -18,7 +18,7 @@ class EasyPost::Services::Report < EasyPost::Services::Service
 
   # Retrieve a Report
   def retrieve(id)
-    response = @client.make_request(:get, "reports/#{id}")
+    response = @client.make_request(:get, "reports/#{path_segment(id)}")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
@@ -34,7 +34,7 @@ class EasyPost::Services::Report < EasyPost::Services::Service
       key: 'reports',
       type: type,
     }
-    url = "reports/#{type}"
+    url = "reports/#{path_segment(type)}"
     response = get_all_helper(url, MODEL_CLASS, params, filters)
     response.define_singleton_method(:type) { type }
 

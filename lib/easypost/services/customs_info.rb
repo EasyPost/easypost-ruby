@@ -13,7 +13,7 @@ class EasyPost::Services::CustomsInfo < EasyPost::Services::Service
 
   # Retrieve a CustomsInfo object
   def retrieve(id)
-    response = @client.make_request(:get, "customs_infos/#{id}")
+    response = @client.make_request(:get, "customs_infos/#{path_segment(id)}")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end

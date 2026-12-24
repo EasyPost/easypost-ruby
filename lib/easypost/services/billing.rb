@@ -10,7 +10,7 @@ class EasyPost::Services::Billing < EasyPost::Services::Service
     payment_id = payment_info[1]
 
     wrapped_params = { amount: amount }
-    @client.make_request(:post, "#{endpoint}/#{payment_id}/charges", wrapped_params)
+    @client.make_request(:post, "#{endpoint}/#{path_segment(payment_id)}/charges", wrapped_params)
 
     # Return true if succeeds, an error will be thrown if it fails
     true
@@ -22,7 +22,7 @@ class EasyPost::Services::Billing < EasyPost::Services::Service
     endpoint = payment_info[0]
     payment_id = payment_info[1]
 
-    @client.make_request(:delete, "#{endpoint}/#{payment_id}")
+    @client.make_request(:delete, "#{endpoint}/#{path_segment(payment_id)}")
 
     # Return true if succeeds, an error will be thrown if it fails
     true

@@ -12,7 +12,7 @@ class EasyPost::Services::ScanForm < EasyPost::Services::Service
 
   # Retrieve a ScanForm.
   def retrieve(id)
-    response = @client.make_request(:get, "scan_forms/#{id}")
+    response = @client.make_request(:get, "scan_forms/#{path_segment(id)}")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end

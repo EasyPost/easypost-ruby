@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'erb'
+
 module EasyPost::InternalUtilities
   # Convert a string to snake case
   def self.to_snake_case(str)
@@ -57,6 +59,32 @@ module EasyPost::InternalUtilities
   def self.normalize_string_list(lst)
     lst = lst.is_a?(String) ? lst.split(',') : Array(lst)
     lst.map(&:to_s).map(&:downcase).map(&:strip)
+  end
+
+  # Encode a caller-supplied value (usually an object ID) so it stays a single URL path segment.
+  #
+  # `url_encode` escapes `/`, `?`, `#` and `%`, but leaves `.` alone, so the dot segments `.` and `..`
+  # (and `nil` and the empty string) are rejected outright. Without this, an ID such as
+  # `../api_keys/ak_123` would point the request at a different API path.
+  def self.encode_path_segment(value)
+    segment = value.to_s
+    if ['', '.', '..'].include?(segment)
+      raise EasyPost::Errors::InvalidParameterError.new("Path parameter \"#{segment}\"")
+    end
+
+    ERB::Util.url_encode(segment)
+  end
+
+  # Reject a request path with an empty, `.` or `..` segment.
+  #
+  # Literal paths in this library never contain one, so such a segment can only come from an unencoded path
+  # parameter, and it could otherwise be resolved into a different API resource. `%2e` and `\` are treated as `.`
+  # and `/`, as some HTTP stacks do. The query string is not checked.
+  def self.check_path_segments(path)
+    segments = path[/\A[^?#]*/].gsub(/%2e/i, '.').tr('\\', '/').delete_prefix('/')
+    return if segments.split('/', -1).none? { |segment| ['', '.', '..'].include?(segment) } && !segments.empty?
+
+    raise EasyPost::Errors::InvalidParameterError.new("Path \"#{path}\"")
   end
 end
 

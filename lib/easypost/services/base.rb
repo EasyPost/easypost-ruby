@@ -10,6 +10,11 @@ class EasyPost::Services::Service
 
   protected
 
+  # Encode a path parameter (usually an object ID) so it stays a single URL path segment.
+  def path_segment(value)
+    EasyPost::InternalUtilities.encode_path_segment(value)
+  end
+
   def get_all_helper(endpoint, cls, params, filters = nil, beta = false)
     response = @client.make_request(
       :get, endpoint, params,

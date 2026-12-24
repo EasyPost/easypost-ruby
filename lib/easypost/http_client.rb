@@ -17,6 +17,8 @@ class EasyPost::HttpClient
     params = nil,
     api_version = EasyPost::InternalUtilities::Constants::API_VERSION
   )
+    EasyPost::InternalUtilities.check_path_segments(path)
+
     # Remove leading slash from path.
     path = path[1..] if path[0] == '/'
 

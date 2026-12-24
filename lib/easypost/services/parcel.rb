@@ -13,7 +13,7 @@ class EasyPost::Services::Parcel < EasyPost::Services::Service
 
   # Retrieve a Parcel object
   def retrieve(id)
-    response = @client.make_request(:get, "parcels/#{id}")
+    response = @client.make_request(:get, "parcels/#{path_segment(id)}")
 
     EasyPost::InternalUtilities::Json.convert_json_to_object(response, MODEL_CLASS)
   end
