@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
+require 'ostruct'
 
 describe EasyPost::Services::Tracker do
   let(:client) { EasyPost::Client.new(api_key: ENV['EASYPOST_TEST_API_KEY']) }
@@ -95,6 +96,27 @@ describe EasyPost::Services::Tracker do
         # If we get an error, make sure it's because there are no more pages.
         expect(e.message).to eq(EasyPost::Constants::NO_MORE_PAGES)
       end
+    end
+  end
+
+  describe 'filtering by multiple tracking codes' do
+    it 'sends every tracking code when retrieving the first and next pages' do
+      queries = []
+      client = EasyPost::Client.new(
+        api_key: 'fake_api_key',
+        custom_client_exec: lambda { |_method, uri, _headers, _open_timeout, _read_timeout, _body = nil|
+          queries << URI.decode_www_form(uri.query)
+          OpenStruct.new(code: 200, body: { trackers: [{ id: 'trk_123', object: 'Tracker' }], has_more: true }.to_json)
+        },
+      )
+
+      first_page = client.tracker.all(tracking_codes: %w[EZ1000000001 EZ2000000002])
+      client.tracker.get_next_page(first_page)
+
+      expect(queries.length).to eq(2)
+      expect(queries).to all(
+        include(['tracking_codes[]', 'EZ1000000001'], ['tracking_codes[]', 'EZ2000000002']),
+      )
     end
   end
 

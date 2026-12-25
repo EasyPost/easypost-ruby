@@ -63,6 +63,31 @@ describe EasyPost::Client do
       }.to raise_error(EasyPost::Errors::UnauthorizedError) # should throw error because our lambda returns 401
     end
 
+    [:get, :delete].each do |http_method|
+      it "sends array params in the query string of a #{http_method} request as key[]" do
+        query = nil
+        client = described_class.new(
+          api_key: 'fake_api_key',
+          custom_client_exec: lambda { |_method, uri, _headers, _open_timeout, _read_timeout, _body = nil|
+            query = URI.decode_www_form(uri.query)
+            OpenStruct.new(code: 200, body: '{}')
+          },
+        )
+
+        client.make_api_call(http_method, '/trackers', { tracking_codes: %w[A B], 'other[]' => %w[C D], page_size: 5 })
+
+        expect(query).to eq(
+          [
+            ['tracking_codes[]', 'A'],
+            ['tracking_codes[]', 'B'],
+            ['other[]', 'C'],
+            ['other[]', 'D'],
+            ['page_size', '5'],
+          ],
+        )
+      end
+    end
+
     it 'allows Faraday to be used as a custom client' do
       func = lambda { |method, uri, headers, _open_timeout, _read_timeout, body = nil|
         conn = Faraday.new(url: uri.to_s, headers: headers) do |faraday|

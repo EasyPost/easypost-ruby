@@ -31,7 +31,7 @@ class EasyPost::HttpClient
 
     if params
       if [:get, :delete].include?(method)
-        uri.query = URI.encode_www_form(params)
+        uri.query = URI.encode_www_form(EasyPost::InternalUtilities.bracket_array_keys(params))
       elsif params
         serialized_body = JSON.dump(EasyPost::InternalUtilities.objects_to_ids(params))
       end
