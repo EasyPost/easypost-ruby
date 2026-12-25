@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Next Release
+
+- Fixes array params in the query string of GET and DELETE requests being sent without `[]`, which kept `tracker.all` and `tracker.get_next_page` from filtering by more than one of the `tracking_codes`
+
 ## v7.8.4 (2026-12-11)
 
 - Fixes `customs_item.create` silently dropping `eccn`, `printed_commodity_identifier`, `manufacturer_product_id`, `standardized_product_id`, `export_license` and `regulatory_info` by wrapping its params in `customs_item`, matching the other client libraries

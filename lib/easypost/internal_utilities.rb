@@ -37,6 +37,14 @@ module EasyPost::InternalUtilities
     result
   end
 
+  # Suffix the keys of array query params with `[]`, the format the API needs to parse them as a list.
+  # Example: { codes: [1, 2] } -> [['codes[]', [1, 2]]]
+  def self.bracket_array_keys(params)
+    params.map do |key, value|
+      value.is_a?(Array) && !key.to_s.end_with?('[]') ? ["#{key}[]", value] : [key, value]
+    end
+  end
+
   # Converts an object to an object ID.
   def self.objects_to_ids(obj)
     case obj
